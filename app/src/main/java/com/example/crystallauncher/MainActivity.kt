@@ -15,21 +15,22 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         val context: Context = this
 
-        val settings = readSettingsFile(context)
-        val homeApps = getHomeApps(settings)
-
         enableEdgeToEdge()
         setContent {
-            ComposeHomeScreen(context, homeApps)
+            Navigation(context)
         }
     }
 }
 
 @Composable
-fun Navigation() {
+fun Navigation(context: Context) {
     val navController = rememberNavController()
-    NavHost(navController, startDestination = "main_screen"){
+    NavHost(navController, startDestination = "home_screen"){
         composable(route = Screen.HomeScreen.route){
+            ComposeHomeScreen(context, navController)
+        }
+        composable(route = Screen.AppDrawerScreen.route){
+            ComposeAppDrawerScreen()
         }
     }
 }
