@@ -1,0 +1,25 @@
+{
+    "font": {
+        "font": "ariel",
+        "font-size": 15
+    },
+    "home": {
+        "apps": [
+            {
+                "default-name": "Chrome",
+                "display-name": "Browser",
+                "package": "com.android.chrome"
+            },
+            {
+                "default-name": "YouTube",
+                "display-name": "YouTube",
+                "package": "com.google.android.youtube"
+            },
+            {
+                "default-name": "Maps",
+                "display-name": "Navigation",
+                "package": "com.google.android.apps.maps"
+            }
+        ]
+    }
+}

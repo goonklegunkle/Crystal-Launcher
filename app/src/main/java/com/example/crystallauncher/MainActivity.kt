@@ -18,6 +18,9 @@ import android.content.Intent
 import androidx.core.content.ContextCompat.startActivity
 import kotlin.also
 import android.content.Context
+import android.util.Log
+import org.json.JSONObject
+import org.json.JSONArray
 
 
 
@@ -26,41 +29,53 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         val context: Context = this
 
+        val settings = readSettingsFile(context)
+        val homeApps = getHomeApps(settings)
+
         enableEdgeToEdge()
         setContent {
-            ComposeApp(context)
+            ComposeApp(context, homeApps)
         }
     }
 }
 
+fun readSettingsFile(context: Context): String{
+    val settingsContent = context.assets
+        .open("settings.json")
+        .bufferedReader()
+        .use { reader -> reader.readText() }
+
+    return settingsContent
+}
+
+fun getHomeApps(settings: String): JSONArray {
+    val root = JSONObject(settings)
+    val home = root.getJSONObject("home")
+    val apps = home.getJSONArray("apps")
+
+    return apps
+}
+
 @Composable
-fun ComposeApp(context: Context){
+fun ComposeApp(context: Context, homeApps: JSONArray){
     Column(
         modifier = Modifier
             .fillMaxSize(),
         verticalArrangement = Arrangement.Center
     ){
-        AppCard(
-            "Firefox",
-            Intent(Intent.ACTION_MAIN).also{
-                it.`package` = "org.mozilla.firefox"
-            },
-            context
-        )
-        AppCard(
-            "Chrome",
-            Intent(Intent.ACTION_MAIN).also{
-                it.`package` = "com.android.chrome"
-            },
-            context
-        )
-        AppCard(
-            "YouTube",
-            Intent(Intent.ACTION_MAIN).also{
-                it.`package` = "com.google.android.youtube"
-            },
-            context
-        )
+        for(i in 0 until homeApps.length()){
+            val app = homeApps.getJSONObject(i)
+            val appDisplayName = app.getString("display-name")
+            val appPackage = app.getString("package")
+
+            AppCard(
+                appDisplayName,
+                Intent(Intent.ACTION_MAIN).also {
+                    it.`package` = appPackage
+                },
+                context
+            )
+        }
     }
 }
 
