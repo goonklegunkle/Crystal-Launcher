@@ -1,0 +1,7 @@
+package com.example.crystallauncher
+
+sealed class Screen (val route: String){
+    object HomeScreen: Screen("home_screen")
+    object AppDrawerScreen: Screen("app_drawer_screen")
+    object SettingsScreen: Screen("settings_screen")
+}
